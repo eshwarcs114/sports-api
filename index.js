@@ -9,15 +9,6 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// ✅ Middleware to check API key
-app.use((req, res, next) => {
-  const key = req.headers['x-api-key']; // reads header from request
-  if (key !== process.env.API_KEY) {
-    return res.status(403).json({ error: 'Unauthorized: Invalid API key' });
-  }
-  next(); // continue to the next middleware/route
-});
-
 
 // Simple in-memory cache (dev only)
 const cache = new Map();
